@@ -1,1 +1,1 @@
-# Logic-SAT-Solver-Project---Hamiltonian-Path
+# Logic-SAT-Solver-Project-Hamiltonian-Path
