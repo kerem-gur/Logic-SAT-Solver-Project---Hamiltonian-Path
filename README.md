@@ -1,1 +1,3 @@
-# Logic-SAT-Solver-Project-Hamiltonian-Path
+# SAT Solver - Hamiltonian Path
+
+## Problem description
