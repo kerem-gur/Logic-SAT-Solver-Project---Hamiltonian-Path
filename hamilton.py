@@ -24,15 +24,23 @@ def read_graph(filename):
 def variable(position, vertex, n):
     return position * n + vertex + 1
 
+def encode(graph):
+    
+    n = len(graph)
+    clauses = []
+    
+    for position in range(n):
+        clauses.append([variable(position, v, n) for v in range(n)])
+        
+    return clauses
+
 
 def main():
     filename = input("Graph file: ").strip()
     graph = read_graph(filename)
 
-    n = len(graph)
-    for position in range(n):
-        numbers = [variable(position, v, n) for v in range(n)]
-        print(f"Position {position}:", *numbers)
+    for clause in encode(graph):
+        print(*clause)
 
 if __name__ == "__main__":
     main()
