@@ -64,6 +64,20 @@ def write_formula(graph, formula):
         for clause in clauses:
             print(*clause, 0, file=file)
 
+def read_path(result, graph):
+    n = len(graph)
+    path = [-1] * n
+
+    with open(result, encoding="ascii") as file:
+        literals = file.read().split()
+
+    for literal in map(int, literals):
+        if literal > 0:
+            position, vertex = divmod(literal - 1, n)
+            path[position] = vertex
+
+    return path
+
 def solve(graph):
     glucose = "./glucose-macos" #For now this is implemented for MacOS, as I am a MacOS. It is a temporary measure
     formula = "formula.cnf"
@@ -73,21 +87,23 @@ def solve(graph):
     run = subprocess.run([glucose, formula, result], stdout=subprocess.DEVNULL)
     
     if run.returncode == 20:
-        return False
+        return None
         
     if run.returncode != 10:
+        
         raise ValueError(f"Glucose stopped with exit code {run.returncode}.")
         
-    return True
+    return read_path(result, graph)
 
 def main():
     filename = input("Graph file: ").strip()
     graph = read_graph(filename)
+    path = solve(graph)
 
-    if solve(graph):
-        print("There is a Hamiltonian path.")
+    if path == None:
+        print("There is no Hamiltonian path.")
     else:
-        print("There is not a Hamiltonian path.")
+        print("Hamiltonian path:", " -> ".join(map(str, path)))
 
 if __name__ == "__main__":
     main()
