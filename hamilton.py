@@ -74,7 +74,14 @@ def read_path(result, graph):
     for literal in map(int, literals):
         if literal > 0:
             position, vertex = divmod(literal - 1, n)
+            
+            if position >= n or path[position] != -1:
+                raise ValueError("Glucose returned an invalid assignment.")
+                
             path[position] = vertex
+
+    if sorted(path) != list(range(n)) or any(not graph[u][v] for u, v in zip(path, path[1:])):
+        raise ValueError("The assignment does not give a Hamiltonian path.")
 
     return path
 
