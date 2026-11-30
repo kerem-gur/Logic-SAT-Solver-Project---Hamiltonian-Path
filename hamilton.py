@@ -1,6 +1,6 @@
 def read_graph(filename):
     with open(filename, encoding="utf-8") as file:
-        return [list(map(int, line.split())) for line in file if line.strip()]
+        rows = [list(map(int, line.split())) for line in file if line.strip()]
 
     n = len(rows)
     graph = [[False] * n for i in range(n)]
