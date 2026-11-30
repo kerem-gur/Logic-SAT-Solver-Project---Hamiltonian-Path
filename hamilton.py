@@ -1,3 +1,5 @@
+from itertools import combinations
+
 def read_graph(filename):
     with open(filename, encoding="utf-8") as file:
         rows = [list(map(int, line.split())) for line in file if line.strip()]
@@ -24,13 +26,21 @@ def read_graph(filename):
 def variable(position, vertex, n):
     return position * n + vertex + 1
 
+
+def exactly_one(choices, clauses):
+    
+    clauses.append(choices)
+    for a, b in combinations(choices, 2):
+        clauses.append([-a, -b])
+
+
 def encode(graph):
     
     n = len(graph)
     clauses = []
     
     for position in range(n):
-        clauses.append([variable(position, v, n) for v in range(n)])
+        exactly_one([variable(position, v, n) for v in range(n)], clauses)
         
     return clauses
 
