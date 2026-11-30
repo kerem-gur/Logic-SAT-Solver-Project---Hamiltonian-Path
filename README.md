@@ -86,4 +86,4 @@ File in `Instances/` | Result | Description |
 
 ### `Large.txt` (satisfiable)
 
-`generateLargeInstances.py` shuffles 62 vertices and connects them in that order. It then adds extra edges while following the original order and still visits every vertex exactly once, so the graph has a Hamiltonian path.
+`generateLargeInstance.py` shuffles 62 vertices and connects them in that order. It then adds extra edges while following the original order and still visits every vertex exactly once, so the graph has a Hamiltonian path.
