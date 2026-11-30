@@ -4,7 +4,7 @@
 
 ### Question
 
-Is there a permutation $(v_0,\ldots,v_{n-1})$ of the vertices with $(v_p,v_{p+1})\in E$ for every $0\leq p<n-1$? This path visits each vertex exactly once.
+Is there a permutation $(v_0,\ldots,v_{n-1})$ of the vertices with $(v_p,v_{p+1})\in E$ for every $0\leq p<n-1$ that visits every vertex exactly once? 
 
 ### Simple overview
 
@@ -18,6 +18,14 @@ A directed graph $G=(V,E)$ with $V=\{0,\ldots,n-1\}$, $n\geq1$, and $E\subseteq 
 
 ### Decision variables
 
+$x_{p,v}$ is true when vertex $v$ occupies position $p$. There are $n^2$ variables with $0\leq p,v<n$.
+
 ### Constraints
+
+1. $\bigvee_{v\in V}x_{p,v}$ fills each position $p$.
+2. $\neg x_{p,u}\lor\neg x_{p,v}$ prevents two vertices $u<v$ from sharing position $p$.
+3. $\neg x_{p,v}\lor\neg x_{q,v}$ prevents vertex $v$ from occupying two positions $p<q$.
+4. $\bigvee_{p=0}^{n-1}x_{p,v}$ requires every vertex $v$ to appear.
+5. For $0\leq p<n-1$, if $u\ne v$ and $(u,v)\notin E$, add $\neg x_{p,u}\lor\neg x_{p+1,v}$.
 
 ## CNF encoding
