@@ -1,6 +1,8 @@
 import argparse
 from itertools import combinations
 import subprocess
+import sys
+import os
 
 def read_graph(filename):
     with open(filename, encoding="utf-8") as file:
@@ -68,10 +70,10 @@ def write_formula(graph, formula):
 def read_path(result, graph):
     n = len(graph)
     path = [-1] * n
-
     with open(result, encoding="ascii") as file:
         literals = file.read().split()
 
+    
     for literal in map(int, literals):
         if literal > 0:
             position, vertex = divmod(literal - 1, n)
@@ -87,24 +89,32 @@ def read_path(result, graph):
     return path
 
 def solve(graph, print_cnf, stats):
-    glucose = "./glucose-macos" #For now this is implemented for MacOS, as I am a MacOS. It is a temporary measure
+    glucose = "./glucose-macos" if sys.platform == "darwin" else "./glucose"
     formula = "formula.cnf"
     result = "result.txt"
+    clear_result(result)
     write_formula(graph, formula)
 
     if print_cnf:
-        print(formula.read_text(encoding="ascii"), end="", flush=True)
+        with open(formula, encoding="ascii") as file:
+            print(file.read(), end="", flush=True)
 
-    run = subprocess.run([glucose, formula, result], stdout=subprocess.DEVNULL)
+    run = subprocess.run([glucose, formula, result], stdout=None if stats else subprocess.DEVNULL)
     
     if run.returncode == 20:
         return None
         
     if run.returncode != 10:
-        
+        clear_result(result)
         raise ValueError(f"Glucose stopped with exit code {run.returncode}.")
         
     return read_path(result, graph)
+
+def clear_result(result):
+    try:
+        os.remove(result)
+    except FileNotFoundError:
+        pass
 
 def main():
     parser = argparse.ArgumentParser(description="Find a Hamiltonian path using Glucose.")
