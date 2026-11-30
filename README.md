@@ -1,6 +1,6 @@
 # SAT Solver - Hamiltonian Path
 
-## Problem description
+## Problem Description
 
 ### Question
 
@@ -28,9 +28,9 @@ $x_{p,v}$ is true when vertex $v$ occupies position $p$. There are $n^2$ variabl
 4. $\bigvee_{p=0}^{n-1}x_{p,v}$ requires every vertex $v$ to appear.
 5. For $0\leq p<n-1$, if $u\ne v$ and $(u,v)\notin E$, add $\neg x_{p,u}\lor\neg x_{p+1,v}$.
 
-## CNF encoding
+## CNF Encoding
 
-### Format of Encoding
+### Format of encoding
 
 Encode $(p,v)$ as $k=p\cdot n+v+1$ and decode each positive literal $k$ back into $(p,v)$ with `divmod(k - 1, n)`.
 
@@ -50,6 +50,16 @@ Python 3.8+ and Glucose 4.2.1. The project includes `glucose-macos` for macOS an
 
 ### Usage
 
+Run one instance at a time from the Instances folder. Each run uses the same `formula.cnf` and `result.txt`.
+
+```
+$ python3 hamilton.py
+Graph file: Instances/satisfiable.txt
+Hamiltonian path: 0 -> 1 -> 2
+```
+
+`--print-cnf` prints the DIMACS formula and `--stats` shows Glucose’s progress, conflicts and CPU time. These flags can also be used together.
+
 ### Inputs
 
 Give each vertex from `0` to `n-1` one row containing its number that is followed by its outgoing neighbours.
@@ -60,4 +70,10 @@ Undirected edges must be listed both ways.
 
 ### Outputs
 
-SAT prints one path in visiting order. UNSAT prints `There is no Hamiltonian path.` Invalid input gives `Error:`. `result.txt` stores the signed assignment or `UNSAT`.
+SAT prints one path in visiting order and UNSAT prints `There is no Hamiltonian path.` 
+
+Invalid input gives `Error:`. 
+
+`result.txt` stores the signed assignment or `UNSAT`.
+
+## Instances
