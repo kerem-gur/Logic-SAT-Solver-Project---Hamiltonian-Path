@@ -1,4 +1,5 @@
 from itertools import combinations
+import subprocess
 
 def read_graph(filename):
     with open(filename, encoding="utf-8") as file:
@@ -55,12 +56,38 @@ def encode(graph):
     return clauses
 
 
+def write_formula(graph, formula):
+    clauses = encode(graph)
+    with open(formula, "w", encoding="ascii") as file:
+        print("p cnf", len(graph) ** 2, len(clauses), file=file)
+        
+        for clause in clauses:
+            print(*clause, 0, file=file)
+
+def solve(graph):
+    glucose = "./glucose-macos" #For now this is implemented for MacOS, as I am a MacOS. It is a temporary measure
+    formula = "formula.cnf"
+    result = "result.txt"
+    write_formula(graph, formula)
+
+    run = subprocess.run([glucose, formula, result], stdout=subprocess.DEVNULL)
+    
+    if run.returncode == 20:
+        return False
+        
+    if run.returncode != 10:
+        raise ValueError(f"Glucose stopped with exit code {run.returncode}.")
+        
+    return True
+
 def main():
     filename = input("Graph file: ").strip()
     graph = read_graph(filename)
 
-    for clause in encode(graph):
-        print(*clause)
+    if solve(graph):
+        print("There is a Hamiltonian path.")
+    else:
+        print("There is not a Hamiltonian path.")
 
 if __name__ == "__main__":
     main()
