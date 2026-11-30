@@ -86,11 +86,14 @@ def read_path(result, graph):
 
     return path
 
-def solve(graph):
+def solve(graph, print_cnf, stats):
     glucose = "./glucose-macos" #For now this is implemented for MacOS, as I am a MacOS. It is a temporary measure
     formula = "formula.cnf"
     result = "result.txt"
     write_formula(graph, formula)
+
+    if print_cnf:
+        print(formula.read_text(encoding="ascii"), end="", flush=True)
 
     run = subprocess.run([glucose, formula, result], stdout=subprocess.DEVNULL)
     
@@ -105,11 +108,14 @@ def solve(graph):
 
 def main():
     parser = argparse.ArgumentParser(description="Find a Hamiltonian path using Glucose.")
-    parser.parse_args()
+    parser.add_argument("--print-cnf", action="store_true", help="print the generated formula")
+    parser.add_argument("--stats", action="store_true", help="show Glucose statistics")
+    args = parser.parse_args()
+    
     try:
         filename = input("Graph file: ").strip()
         graph = read_graph(filename)
-        path = solve(graph)
+        path = solve(graph, args.print_cnf, args.stats)
     except (OSError, ValueError, EOFError) as error:
         parser.exit(1, f"Error: {error}\n")
 
