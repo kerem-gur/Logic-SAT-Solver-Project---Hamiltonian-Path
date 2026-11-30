@@ -1,3 +1,4 @@
+import argparse
 from itertools import combinations
 import subprocess
 
@@ -103,9 +104,14 @@ def solve(graph):
     return read_path(result, graph)
 
 def main():
-    filename = input("Graph file: ").strip()
-    graph = read_graph(filename)
-    path = solve(graph)
+    parser = argparse.ArgumentParser(description="Find a Hamiltonian path using Glucose.")
+    parser.parse_args()
+    try:
+        filename = input("Graph file: ").strip()
+        graph = read_graph(filename)
+        path = solve(graph)
+    except (OSError, ValueError, EOFError) as error:
+        parser.exit(1, f"Error: {error}\n")
 
     if path == None:
         print("There is no Hamiltonian path.")
