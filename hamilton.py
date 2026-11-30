@@ -41,6 +41,8 @@ def encode(graph):
     
     for position in range(n):
         exactly_one([variable(position, v, n) for v in range(n)], clauses)
+    for v in range(n):
+        exactly_one([variable(position, v, n) for position in range(n)], clauses)
         
     return clauses
 
