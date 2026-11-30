@@ -38,11 +38,19 @@ def encode(graph):
     
     n = len(graph)
     clauses = []
-    
+
+    #each position has one vertex and vice versa
     for position in range(n):
         exactly_one([variable(position, v, n) for v in range(n)], clauses)
     for v in range(n):
         exactly_one([variable(position, v, n) for position in range(n)], clauses)
+
+    #A missing edge rules out that step in the path
+    for position in range(n - 1):
+        for u in range(n):
+            for v in range(n):
+                if u != v and not graph[u][v]:
+                    clauses.append([-variable(position, u, n), -variable(position + 1, v, n)])
         
     return clauses
 
