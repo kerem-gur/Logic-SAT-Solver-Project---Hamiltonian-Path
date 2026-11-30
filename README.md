@@ -77,3 +77,13 @@ Invalid input gives `Error:`.
 `result.txt` stores the signed assignment or `UNSAT`.
 
 ## Instances
+
+File in `Instances/` | Result | Description |
+
+`satisfiable.txt` | SAT | The bidirectional chain $0\leftrightarrow1\leftrightarrow2$. |
+
+`unsatisfiable.txt` | UNSAT | Vertices 1, 2 and 3 are each connected only to vertex 0 and visiting all three would require going through 0 twice.|
+
+### `Large.txt` (satisfiable)
+
+`generateLargeInstances.py` shuffles 62 vertices and connects them in that order. It then adds extra edges while following the original order and still visits every vertex exactly once, so the graph has a Hamiltonian path.
