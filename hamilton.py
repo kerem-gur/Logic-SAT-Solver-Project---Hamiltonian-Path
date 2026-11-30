@@ -21,12 +21,18 @@ def read_graph(filename):
             
     return graph
 
+def variable(position, vertex, n):
+    return position * n + vertex + 1
+
 
 def main():
     filename = input("Graph file: ").strip()
     graph = read_graph(filename)
-    print("Vertices:", len(graph))
-    print("Edges:", sum(sum(row) for row in graph))
+
+    n = len(graph)
+    for position in range(n):
+        numbers = [variable(position, v, n) for v in range(n)]
+        print(f"Position {position}:", *numbers)
 
 if __name__ == "__main__":
     main()
